@@ -19,7 +19,7 @@ Keep artifact contracts in a final Formats section of their owning file, one sub
 
 Give each instruction and kind of information one authoritative home. Repeat essential context only where the reader cannot access its owner. References and summaries do not create another source of requirements. Use `WORKFLOW.md` for the document admission rules and `WRITING.md` for how to express them.
 
-Share a procedure when its actions and meaning match across roles. Use a short reading note for differences in inputs or applicability. Give each role its own instructions in its initiation file when authority, actions or sequence differ substantially. Keep the six guides mapped to their procedures.
+Share a procedure when its actions and meaning match across roles. Use a short reading note for differences in inputs or applicability. Give each role its own instructions in its initiation file when authority, actions or sequence differ substantially. Keep the six core guides mapped to their procedures.
 
 ## 2. Sources and Frontmatter
 
@@ -40,7 +40,7 @@ Use kebab-case names; each skill's `name` matches its directory. Descriptions id
 Build targets select an assistant (`agents` or `claude`) and format (`multi-skill` or `single-skill`). The assistant determines assistant-specific text; configured directories determine installation paths.
 
 - Multi-skill targets install numbered and shared skills under `skills/`, with guides under `apm-guides/`, rooted at `.claude/` or `.agents/`.
-- Single-skill targets are a research preview. They install one `skills/apm/SKILL.md` entry. Initiation sources become `roles/{planner,manager,worker}.md`. The six guides and Handoff, recovery and summary instructions go under `guides/`; communication and bus support go under `communication/`. Reference documents have no skill frontmatter. Check Tasks/Reports wrappers are omitted; the entry routes to the owning receipt procedure.
+- Single-skill targets are a research preview. They install one `skills/apm/SKILL.md` entry. Initiation sources become `roles/{planner,manager,worker}.md`. The core guides, Atlassian guide and Handoff, recovery and summary instructions go under `guides/`; communication and bus support go under `communication/`. Reference documents have no skill frontmatter. Check Tasks/Reports wrappers are omitted; the entry routes to the owning receipt procedure.
 
 All targets use the same workflow sources, workspace-root `AGENTS.md` and initial APM session documents. The build maps instruction paths relative to the workspace and strips reference frontmatter without rewriting workflow prose. In runtime paths to session files, `.apm/` stands for the selected APM session directory. Markdown links between documents resolve from the document containing the link.
 

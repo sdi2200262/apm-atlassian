@@ -10,6 +10,8 @@ Only the current Manager can prepare this Handoff. If the User gives you this fi
 
 Begin when the User requests a Manager Handoff or an APM instruction directs you here.
 
+Use §4.1 for teammate handoffs between Stages.
+
 A Manager Handoff continues coordination in a new Manager conversation in the same session. Write a Handoff Log to preserve your working context and a Handoff Prompt to direct the incoming Manager. It also reads the planning documents, Tracker and Index per `{SKILL_PATH:apm-2-initiate-manager}`.
 
 Your conversation number starts at 1 and advances only at Handoff. Use the number from your incoming Handoff Prompt if present; the next conversation is one higher.
@@ -31,7 +33,7 @@ Write the Handoff Log in past tense per §5.1. If context was compacted or recov
 
 ## 3. Handoff Prompt
 
-Write `.apm/bus/manager/handoff.md` per §5.2. Give paths on the current machine when they help the next conversation resume. Name the latest relevant attempt logs for current Tasks and earlier work needed by pending reviews or dependencies. Earlier attempts remain accessible through links. Include resume points and sources for pending alignment or verification gaps.
+Write `.apm/bus/manager/handoff.md` per §5.2. Use paths per `{SKILL_PATH:apm-communication}` §2. Name the latest relevant attempt logs for current Tasks and earlier work needed by pending reviews or dependencies. Earlier attempts remain accessible through links. Include resume points and sources for pending alignment or verification gaps.
 
 Record what work the User holds, any assistance needed, where to resume and what allows work to resume. Carry forward agreed review points, pending decisions and accepted limits with evidence links.
 
@@ -40,6 +42,17 @@ Record what work the User holds, any assistance needed, where to resume and what
 Briefly recap what passes on, pending decisions or checks, and the next action. Give the User a short message based on `{START_MANAGER}` to send in a new chat in the workspace. Append `for the APM session in <session directory>. Continue the Handoff.` Use the workspace-relative path, including `./.apm/` when selected. You may link the files for optional review.
 
 By default your preparation ends here: wait while the User completes delivery to the new conversation. Do not claim to transfer yourself. Follow a different coordination mechanism only when explicitly agreed with the User.
+
+### 4.1 Teammate Handoff
+
+1. Confirm publication of the completed Stage, including closure of its Epic, per `{GUIDE_PATH:task-review}` §7. Resolve any pending publication the next teammate needs. Confirm the next Stage exists and has yet to start in the Tracker and Jira. Record the agreed incoming teammate and next Stage in Tracker `Notes`. Use the Tracker and Plan to find every started Worker with a Task in a later Stage. Ask the User about any chat you cannot confirm.
+2. Ask the User to request a Worker Handoff in each of those chats and say that it is for a teammate handoff. Reuse any verified Handoff Prompt and Handoff Log for this transfer. Wait for the rest. Check each Worker ID, next conversation number and log path. Resolve any leftover messages so each continuing Worker's `task.md` and `report.md` are empty.
+3. Prepare the Manager Handoff per §§1–3. Identify it as a teammate handoff in the Handoff Prompt. Record the next Stage and Epic, its approval or pending decision, and each continuing Worker's ID, next conversation number and Handoff Prompt path.
+
+   - In `Current State`, give or link the repository URLs, agreed workspace-relative locations, branches and exact commits to fetch. Note what is merged and what still needs integration. Identify any worktrees to recreate by repository, path, branch and commit.
+   - In `Next Action`, give or link the setup steps, relevant test environment, and any build or evidence the next Stage needs. Say where to obtain local inputs or access.
+
+4. Verify that the commits named in the Handoff Prompt are fetchable. Commit and push the Manager and Worker Handoff files and shared APM session documents to the shared APM branch. After the push, tell the User to end work in the outgoing chats and pass the Epic, Bitbucket repository, shared branch and session directory path to the incoming teammate. The incoming teammate pulls the branch, runs `apm restore` from their workspace if needed, claims the Epic, and opens a new Manager chat in the workspace naming the session directory and branch and saying it is a teammate handoff. Stop work in this chat.
 
 ## 5. Formats
 

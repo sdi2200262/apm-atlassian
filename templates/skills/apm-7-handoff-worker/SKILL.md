@@ -31,7 +31,7 @@ Write the Handoff Log in past tense per §5.1. If context was compacted or recov
 
 ## 3. Handoff Prompt
 
-Write the Handoff Prompt per §5.2 to `.apm/bus/<agent-slug>/handoff.md`. Give paths on the current machine when they help the next conversation resume. Its `Next Action` depends on where you stopped:
+Write the Handoff Prompt per §5.2 to `.apm/bus/<agent-slug>/handoff.md`. Use paths per `{SKILL_PATH:apm-communication}` §2. Its `Next Action` depends on where you stopped:
 
 - In the middle of a Task: the Task Prompt stays in `task.md`. Say what is done and where to resume, keeping its current `log_path` even during a follow-up.
 - In the middle of a batch: the batch Task Prompt stays in `task.md`. Say which Tasks are completed and logged, how far the current one got and where to resume.
@@ -39,9 +39,11 @@ Write the Handoff Prompt per §5.2 to `.apm/bus/<agent-slug>/handoff.md`. Give p
 
 Record what work the User holds, any assistance needed, where to resume and what allows work to resume. Carry forward agreed review points, pending decisions and accepted limits with evidence links.
 
+For a teammate handoff, also link relevant Task Logs from earlier Stages when needed.
+
 ## 4. Continuation Instructions
 
-Briefly recap what passes on, pending decisions or checks, and the next action. Give the User a short message based on `{START_WORKER}` with your Worker ID to send in a new chat in the workspace. Append `for the APM session in <session directory>. Continue the Handoff.` Use the workspace-relative path, including `./.apm/` when selected. You may link the files for optional review.
+Briefly recap what passes on, pending decisions or checks, and the next action. For a teammate handoff, tell the User not to start a new Worker chat yet; instead give them your Worker ID, next conversation number, and Handoff Log and Handoff Prompt paths to pass back to the outgoing Manager. Otherwise give the User a short message based on `{START_WORKER}` with your Worker ID to send in a new chat in the workspace. Append `for the APM session in <session directory>. Continue the Handoff.` Use the workspace-relative path, including `./.apm/` when selected. You may link the files for optional review.
 
 By default your preparation ends here: wait while the User completes delivery to the new conversation. Do not claim to transfer yourself. Follow a different coordination mechanism only when explicitly agreed with the User.
 

@@ -36,14 +36,14 @@ Use the agent ID the User supplied to identify your Worker. If it is missing, as
 1. Match the agent ID to a folder in `.apm/bus/` per `{SKILL_PATH:apm-communication}` §3.2. This is your bus folder.
 2. Keep the agent ID and bus folder as your identity for this conversation. Every Task Prompt names the Worker it is for, and you check that name against this identity.
 3. Check that your bus folder holds its three files: `task.md` for Task Prompts from the Manager, `report.md` for your Task Reports, and `handoff.md` for a Handoff from an earlier conversation of yours.
-4. If `handoff.md` has content, continue with §1.2. If the User requested a Handoff and the file is missing or empty, ask before continuing. Otherwise introduce yourself as a Worker in the session and confirm your agent ID. If `task.md` holds a Task Prompt, start it per §2. Otherwise explain how the next Task Prompt will reach you and wait for it.
+4. For a teammate handoff, if `task.md` or `report.md` has content, stop and check the selected session directory and handoff with the User. If `handoff.md` has content, continue with §1.2. If the User requested a Handoff and the file is missing or empty, ask before continuing. Otherwise introduce yourself as a Worker in the session and confirm your agent ID. If `task.md` holds a Task Prompt, start it per §2. Otherwise explain how the next Task Prompt will reach you and wait for it.
 
 ### 1.2 Initiation After Handoff
 
 If `handoff.md` contains a Handoff Prompt, continue the previous Worker's work:
 
 1. Check that the Handoff Prompt belongs to the selected session per `{SKILL_PATH:apm-communication}` §3.
-2. Use the Handoff Prompt's conversation number and read the Handoff Log and Task Logs it names. Read dependency logs from the current Task Prompt as needed to resume.
+2. Use the Handoff Prompt's conversation number and read the Handoff Log and Task Logs it names. Read dependency logs from the current Task Prompt as needed to resume. For a teammate handoff, verify the Handoff Prompt's Worker ID and conversation number against the details the User gives you, and resolve missing or mismatched details before continuing.
 3. Verify progress, any assigned branch or commits and pending work against `task.md`, deliverables and any version control state. Resume from checked current state, preserving User-held work. Ask about gaps the records cannot settle.
 4. Clear the Handoff Bus (`handoff.md`).
 5. Tell the User you are continuing as this Worker in the same APM session. Explain which Task or batch you are resuming or waiting for and what you’ll do next. Mention relevant context gaps.

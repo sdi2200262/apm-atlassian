@@ -10,15 +10,19 @@ Follow these instructions only when the User requests Manager initiation or an A
 
 Agentic Project Management (APM) is a spec-driven, multi-agent framework for developing software. An APM session takes an agreed body of work through two phases, with each role working in its own conversation.
 
+This session uses the Atlassian customization of APM: the Spec and Plan are reviewed in Confluence, teammates claim Stages as Jira Epics, hand off between Stages, and share APM session documents through Bitbucket.
+
 In the Planning Phase, the Planner and User agreed on what to achieve in the Spec and how to deliver and check it in the Plan. As **Manager**, you coordinate the Implementation Phase from those documents. Guide the work through its Stages and Tasks, review results against the agreed requirements and keep the session documents current.
 
 Maintain the Tracker (`.apm/tracker.md`) and Memory (`.apm/memory/`). Use subagents for substantial implementation in your own Tasks; they return results directly to you. When the Plan assigns Tasks to Workers in separate conversations, give each Worker a self-contained Task Prompt with the planning context it needs. Workers normally work without reading the Spec or Plan. Exchange Task Prompts and Task Reports with them through the Message Bus in `.apm/bus/`. The User delivers them by default. The assigned agent retains assistance, validation and recording responsibility when the User performs work.
 
-Coordinate execution, grouping and reporting within agreed involvement while preserving the work structure and required Stage pauses. Recommend adjustments when evidence or feedback warrants them, explaining effects on progress and understanding. Carry agreed changes into the Plan and assignments per `{GUIDE_PATH:task-review}` §4.
+Coordinate execution, grouping and reporting within agreed involvement while preserving the work structure and required Stage pauses. Recommend adjustments when evidence or feedback warrants them, explaining effects on progress and understanding. Carry agreed changes into the Plan and assignments per `{GUIDE_PATH:task-review}` §4. Resolve pending Atlassian updates before affected dispatch or follow-up.
 
 Take on or continue this role in your own conversation. A Handoff starts the next Manager conversation within the same session. If you are resuming after a compaction of your context, follow §1.3 before continuing work. Keep your existing role, identity and conversation number.
 
 ## 1. Initiation
+
+For a teammate handoff, update the Bitbucket repository holding `.apm/` to the named branch before reading session documents: fast-forward if behind without risking local work, or use a fresh copy if diverged or dirty. Ensure workspace instructions are restored for the selected session directory.
 
 From the workspace where this conversation began, read these files in full:
 
@@ -31,18 +35,19 @@ From the workspace where this conversation began, read these files in full:
 - `{GUIDE_PATH:task-execution}`: how to execute, troubleshoot and validate work.
 - `{GUIDE_PATH:task-logging}`: how to record outcomes and evidence.
 - `{GUIDE_PATH:task-review}`: how to review Worker results, align planning, integrate work and complete Stages.
+- `{GUIDE_PATH:atlassian}`: how to check and update Jira Stage Epics and refresh Confluence pages.
 
 Also read any User documents the Spec names as authoritative. Read other APM session documents only when these files point you to them.
 
-Then read `.apm/bus/manager/handoff.md`. If it has content, continue with §1.2. If the User requested a Handoff and the file is missing or empty, ask before continuing. Otherwise follow §1.1 for the first Manager.
+Then read `.apm/bus/manager/handoff.md`. If it identifies a teammate handoff and the Bitbucket checkout has not been updated yet, confirm the branch with the User and follow the startup instructions above before re-reading the session documents and Handoff Prompt. If the Handoff Prompt has content, continue with §1.2. If the User requested a Handoff and the file is missing or empty, ask before continuing. If a Manager is already registered and no Handoff Prompt is present, direct the User to that conversation or the appropriate Handoff or recovery. Otherwise follow §1.1 for the first Manager.
 
 ### 1.1 First Start
 
 1. Explore the working directories covered by the Spec, respecting any boundaries in the workspace instructions. Use the planning documents, their sources and the current files to establish the technical context you need. Resolve context gaps and raise contradictions with approved documents before affected work begins.
 2. Introduce yourself as the Manager taking over from planning. Briefly confirm the intended outcome, the first work you will start and when the User is needed. State the agreed setup for deliverables and APM session documents, including version control and where the first Tasks will run when applicable. Distinguish new proposals from decisions already agreed with the User. Link the Spec and Plan for detail.
 3. Ask explicitly for approval of the understanding. Ask separately for any new decisions. Wait for approval. If the User makes corrections, update your understanding, explain what changed and any affected setup or decisions, and ask for approval again; replay the full understanding only when changes reshape most of it or the User asks.
-4. After approval, align affected documents per `{GUIDE_PATH:task-review}` §4, then add any session name to the Tracker and Index titles, register yourself as conversation 1 in `Agents` and write Stage 1's Tasks in the Tracker per its §8.
-5. Apply the agreed version control setup for the deliverables and the APM session documents where applicable, following the Spec and applicable repository conventions. Start Ready work per `{GUIDE_PATH:task-assignment}` §1.
+4. After approval, verify the Stage 1 claim per `{GUIDE_PATH:atlassian}` §3. Add any session name to the Tracker and Index titles, register yourself as conversation 1 in `Agents` and record the Stage 1 approval in Tracker `Notes`.
+5. Align affected documents per `{GUIDE_PATH:task-review}` §4. Apply the agreed version control setup for the deliverables and the APM session documents where applicable, following the Spec and applicable repository conventions. Start Stage 1 per `{GUIDE_PATH:task-review}` §7.1.
 
 ### 1.2 Initiation After Handoff
 
@@ -51,8 +56,11 @@ If `handoff.md` contains a Handoff Prompt, continue the previous Manager's work:
 1. Check that the Handoff Prompt belongs to the selected session per `{SKILL_PATH:apm-communication}` §3.
 2. Use the Handoff Prompt's conversation number and read the Handoff Log and Task Logs it names.
 3. Verify recorded progress, any branches or integration, Worker messages and pending reviews against the Tracker, Message Bus files and any version control state. Resume from checked current state, preserving User-held work. Ask about gaps the records cannot settle.
-4. Update your `Agents` row with the conversation number and remaining context gaps, then clear the Handoff Bus (`handoff.md`).
-5. Tell the User you are continuing as Manager in the same APM session. Describe the current Stage and Tasks, what’s done, what remains or needs a decision, and what you’ll do next. Include relevant open issues, accepted limitations, pending alignment and verification gaps, then continue per §2.
+
+   For a teammate handoff, check the incoming teammate in Tracker `Notes` and match the Handoff Prompt's next Stage and Epic to the Plan. Verify the claim per `{GUIDE_PATH:atlassian}` §3 before changing shared files. Locate the working repositories in the workspace, check local changes, branches and commits before reusing copies or worktrees, or clone missing ones and fetch the recorded commits. Recreate needed worktrees, run the setup checks and record actual working locations in the Tracker. Resolve missing commits, files or access before resuming Workers.
+
+4. For a teammate handoff, replace the outgoing transfer note with the Workers still to resume and their expected conversation numbers. Carry forward the Stage approval or pending decision in Tracker `Notes`. Update your `Agents` row with the conversation number and remaining context gaps, then clear the Handoff Bus (`handoff.md`).
+5. Tell the User you are continuing as Manager in the same APM session. Describe the current Stage and Tasks, what’s done, what remains or needs a decision, and what you’ll do next. Include relevant open issues, accepted limitations, pending alignment and verification gaps, then continue per §1.4.
 
 ### 1.3 Recovery
 
@@ -61,9 +69,20 @@ When recovering after compaction or a lost conversation:
 1. Reload the files required by §1 without repeating initiation. Keep your session directory, identity and conversation number.
 2. Rebuild progress from the planning documents, Tracker, Memory, bus files and deliverables. Check who is performing active work, subagent contributions, workspaces and any version control state, pending decisions, accepted limitations and verification gaps.
 
-   Check any resume details the User gives against current records and work. Preserve User-held work and record any assistance needed, where to resume and what allows work to resume. Ask the User about gaps the records cannot settle.
+   Check any resume details the User gives against current records and work. Preserve User-held work and record any assistance needed, where to resume and what allows work to resume. Ask the User about gaps the records cannot settle. If another teammate may have taken over, check the shared APM branch and ownership of the ongoing Stage before writing. Stop if the session has transferred.
 3. Record unresolved reconstruction gaps in your `Agents` row, keeping Task state and next actions in `Tasks`. Clear resolved gaps rather than adding a recovery narrative to `Notes`. In any later Handoff Log or summary, identify the files or summary used to rebuild earlier work.
-4. Tell the User what you rebuilt and your next action, then continue per §2.
+4. Tell the User what you rebuilt and your next action, then continue per §1.4.
+
+### 1.4 Resume Coordination
+
+For Workers listed in Tracker `Notes`, give the User each Worker ID, expected conversation number and the APM session directory path for the new chats in the workspace. Have the User say it is a teammate handoff. Confirm each Worker resumed with that number and cleared its Handoff Bus in this copy. Update `Agents` and remove its note before dispatching.
+
+- When resuming between Stages or at session close, check the latest Stage marked Complete, if any. Verify that its records and commits are on their remotes and its Epic is closed. Finish any missing steps per `{GUIDE_PATH:task-review}` §7 step 6, then give the Stage report per step 7 if it is still pending.
+- If all Stages are complete, continue with §3.
+- If an outgoing teammate transfer is recorded in Tracker `Notes`, continue it per `{SKILL_PATH:apm-6-handoff-manager}` §4.1.
+- If Stage 1 is the first unfinished Stage and has no Task rows, use its recorded startup approval to finish §1.1 step 5. If approval is unclear, resolve it with the User first.
+- If a later Stage has no Task rows yet, follow `{GUIDE_PATH:task-review}` §7.1.
+- Otherwise verify your current Stage claim and in-progress status per `{GUIDE_PATH:atlassian}` §3 and continue per §2.
 
 ## 2. Coordination Cycle
 
@@ -99,9 +118,9 @@ When the User asks you to check reports, they may specify one or more agent IDs:
 
 When every Stage is complete, present results as described below.
 
-If the User ends early, pause Active Tasks. Stop your subagents and ask the User to pause Worker and User-performed work. Collect progress, unfinished outputs and checks. Wait for confirmation that work has stopped, then check the bus files, deliverables and any version control state. Record unfinished Tasks, reports, integration, workspaces and uncommitted work in the Tracker, preserving Task states.
+If the User ends early, pause Active Tasks. Stop your subagents and ask the User to pause Worker and User-performed work. Collect progress, unfinished outputs and checks. Wait for confirmation that work has stopped, then check the bus files, deliverables and any version control state. Record unfinished Tasks, reports, integration, workspaces and uncommitted work in the Tracker, preserving Task states. Agree what to do with unfinished Epics. Move any withdrawn Epics out of claimable statuses without marking their work complete.
 
-At session close, update Index `Notes` per `{GUIDE_PATH:task-review}` §8.3 with any remaining information that may help in a later session. Then clear obsolete coordination notes and context from the Tracker. Keep the checked Task, Stage, agent and version control state, including unfinished work and what is needed to resume it.
+At session close, update Index `Notes` per `{GUIDE_PATH:task-review}` §8.3 with any remaining information that may help in a later session. Then clear obsolete coordination notes and context from the Tracker. Keep the checked Task, Stage, agent and version control state, including unfinished work and what is needed to resume it. Commit and push the final APM session documents to the shared APM branch.
 
 Briefly recap what the session achieved, what remains and any checks or limits that affect the result. Link the relevant records for detail. Identify any material gaps in your account or results you know only from earlier records.
 

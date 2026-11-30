@@ -6,7 +6,7 @@
  * @module build/generators/manifest
  */
 
-import { validateReleaseManifest } from '../../src/schemas/release.js';
+import { validateReleaseManifest } from '../schemas/release.js';
 import { BuildError } from '../core/errors.js';
 
 /**
