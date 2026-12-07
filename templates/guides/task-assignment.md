@@ -45,7 +45,7 @@ Verify findings and actual outputs before relying on them, checking combined beh
 
 ## 2. Task Context
 
-Write each Task Prompt so the Worker can carry out and check the Task from the prompt, applicable workspace instructions, the named sources and its own conversation. Put the requirements, decisions and findings it needs from the Spec, Plan, Tracker or Index directly in the prompt.
+Write each Task Prompt so the Worker can carry out and check the Task from the prompt, applicable workspace instructions, the named sources and its own conversation. Put the requirements, decisions and findings it needs from the Spec, Plan, Tracker or Index directly in the prompt. When the Task depends on a teammate's setup, name that teammate, machine and workspace from the Plan's `Teammates` table.
 
 Include prerequisite versions, configuration constraints and accepted exceptions where they affect the Task.
 

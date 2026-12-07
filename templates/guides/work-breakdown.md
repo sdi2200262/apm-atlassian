@@ -33,7 +33,7 @@ Group requirements and design choices by subject. Draw on the full range of Mark
 
 Record both version control decisions using headings or brief prose suited to the project: whether deliverables use version control (repositories, branch and commit conventions, and location, commit, integration and publication constraints when applicable) and whether and how APM session documents are version controlled, including their commit timing. Carry their effects on work and sequencing into the Plan.
 
-Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories' locations in the workspace, in that agreement.
+Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories, in that agreement.
 
 Write each note as a separate list item. Frame notes as observations. Include context that applies across design subjects, such as shared assumptions, reasons, open choices or later-session scope. For a relevant alternative, explain why it still matters, when it applies and whether the choice is open or settled.
 
@@ -130,6 +130,12 @@ Leave `Jira Stage` cells empty until the Plan is approved and the Stages are cre
 
 - <Agreement, observation or recommendation that spans Tasks per §3>
 
+### Teammates
+
+| Teammate | Role in this session | Machines and workspaces |
+|----------|----------------------|-------------------------|
+| [<Name>](<Atlassian profile URL>) | <Role> | <Names agreed for sharing> |
+
 ## Stage 1: <Name>
 
 ### Task 1.1: <Title>
@@ -146,5 +152,6 @@ Leave `Jira Stage` cells empty until the Plan is approved and the Stages are cre
 ```
 
 - List `manager` and each Worker in the `Agents` table. Name each Stage for its main result.
+- List every teammate taking part in the `Teammates` table, with the machine and workspace names they agree to share. Elsewhere in the Spec and Plan, write "the User" for whichever teammate runs the session.
 - List only direct dependencies. Name the earlier Task, what result or finding it is expected to provide, and how the later Task will use it. Use Same-Agent when both Tasks have the same assignee and Cross-Agent when they have different assignees.
 - Reference Spec requirements and design decisions in `Guidance` for the Manager to carry into the Task Prompt. Write ordered, Task-specific steps that produce and check the result. Refer to shared procedures for common details. State the question, sources and required evidence for any research step.

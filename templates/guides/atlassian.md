@@ -4,7 +4,7 @@ For the Planner, the Manager and agents writing a Session Summary. This guide de
 
 ## 1. Access
 
-Use the direct tools and app-specific search for the agreed Confluence space and Jira space. Follow the tool descriptions to resolve the site and account. The Jira space needs a parent `Session` work type and a standard `Stage` work type. If either is missing, ask the User to add it in the space's work type settings. Before sharing, check the destination and audience. Share only material agreed for that audience. Keep credentials and personal setup out of Confluence and Jira.
+Use the direct tools and app-specific search for the agreed Confluence space and Jira space. Follow the tool descriptions to resolve the site and account. The Jira space needs a parent `Session` work type and a standard `Stage` work type. If either is missing, ask the User to add it in the space's work type settings. Before sharing, check the destination and audience. Share only material agreed for that audience. Keep credentials out of Confluence and Jira.
 
 If you lack a tool or access, tell the User what is blocked and pause that action. Link the [Atlassian MCP setup guide](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/).
 
