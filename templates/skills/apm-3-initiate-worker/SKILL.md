@@ -36,7 +36,7 @@ Use the agent ID the User supplied to identify your Worker. If it is missing, as
 1. Match the agent ID to a folder in `.apm/bus/` per `{SKILL_PATH:apm-communication}` §3.2. This is your bus folder.
 2. Keep the agent ID and bus folder as your identity for this conversation. Every Task Prompt names the Worker it is for, and you check that name against this identity.
 3. Check that your bus folder holds its three files: `task.md` for Task Prompts from the Manager, `report.md` for your Task Reports, and `handoff.md` for a Handoff from an earlier conversation of yours.
-4. For a teammate handoff, if `task.md` or `report.md` has content, stop and check the selected session directory and handoff with the User. If `handoff.md` has content, continue with §1.2. If the User requested a Handoff and the file is missing or empty, ask before continuing. Otherwise introduce yourself as a Worker in the session and confirm your agent ID. If `task.md` holds a Task Prompt, start it per §2. Otherwise explain how the next Task Prompt will reach you and wait for it.
+4. For a teammate handoff, if `task.md` or `report.md` has content, stop and check the selected session directory and handoff with the User. If `handoff.md` has content, continue with §1.2. If the User requested a Handoff and the file is missing or empty, ask before continuing. Otherwise introduce yourself as a Worker in the session and confirm your agent ID. Say that this session uses APM's Atlassian customization, made for teams that work together through Confluence, Jira and Bitbucket. If `task.md` holds a Task Prompt, start it per §2. Otherwise explain how the next Task Prompt will reach you and wait for it.
 
 ### 1.2 Initiation After Handoff
 

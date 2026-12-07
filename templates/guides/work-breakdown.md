@@ -2,7 +2,7 @@
 
 The Planner uses this guide to turn the approved understanding into the Spec and Plan and resolve `AGENTS.md` changes.
 
-Write both documents for User review and for the Manager, including later Manager conversations. The Manager keeps them current and supplies relevant planning context in self-contained Task Prompts. Keep Worker assignments focused on their own work and sources. Leave reading the Spec and Plan to the Manager.
+Write the Spec and Plan so the User can review what was agreed and the Manager can use them throughout implementation, including after a Handoff. Include the context specific to the work and the decisions the Manager will need from your planning conversation. The Manager's own instructions already explain APM's terms and procedures, so use the terms as given and describe a procedure only where an agreement with the User changes how it applies to this session. The Manager keeps them current and supplies relevant planning context in self-contained Task Prompts. Keep Worker assignments focused on their own work and sources. Leave reading the Spec and Plan to the Manager.
 
 Describe what the deliverable must do and which constraints and agreements apply. Outside assigned Task instructions, do not use imperative language to tell the Manager, a Worker or the User what to do. State who is responsible and frame advice as observations or recommendations. Give direct instructions only in the Task that assigns the work.
 
@@ -18,22 +18,22 @@ Use this cycle for the Spec, then the Plan.
 
 1. Read the target file and write the draft using its format in §5. Reuse material that fits after checking it against current sources and decisions. Distinguish agreements, recommendations and open choices.
 2. Check the saved file's section order and required fields against its format. Use §2 or §3 to check the content against the approved understanding and any document already approved for this session.
-3. Publish the review draft and any earlier document changed in this revision per `{GUIDE_PATH:atlassian}` §2.1. Once the published copy is confirmed, link the file and its Confluence page. Highlight what the User needs to check before approving it per §2 or §3. Say what comes next, ask for explicit approval and wait.
+3. Publish the review draft and any earlier document changed in this revision per `{GUIDE_PATH:atlassian}` §2.1, creating the session page with the first draft and setting up the space home if it lacks the session layout. Once the published copy is confirmed, link the file and its Confluence page. Highlight what the User needs to check before approving it per §2 or §3. Say what comes next, ask for explicit approval and wait.
 4. If the User requests changes, even while approving, apply corrections to all affected documents, including earlier ones. Re-check each updated file per step 2, republish affected Confluence pages per `{GUIDE_PATH:atlassian}` §2.1, link each updated file and Confluence page, explain what changed and any affected sections or decisions, say what comes next, ask for explicit approval and wait.
 
-After Plan approval, create the Stage Epics, then refresh and verify the published links per `{GUIDE_PATH:atlassian}` §§2.1–2.2. Complete publication before passing the session to the Manager. Resolve any `AGENTS.md` changes per §4.
+After Plan approval, create the Jira Session and its Stages, then refresh and verify the published links per `{GUIDE_PATH:atlassian}` §§2.1–2.2. Complete publication before passing the session to the Manager. Resolve any `AGENTS.md` changes per §4.
 
 ## 2. Spec
 
 Write `.apm/spec.md` per §5.1 from the approved understanding of what the session will deliver. Reserve delivery arrangements for the Plan (§1).
 
-In `Notes`, record the Atlassian site, Confluence space, Jira project, intended audience and session name (using `metadata.json`'s `sessionName` when set, or a unique name agreed with the User). Name the Jira statuses for claimable, in progress and complete. Use the agreed review arrangements to identify who can approve Stage advancement.
+In `Notes`, record the Atlassian site, Confluence space, Jira space, intended audience and session name (using `metadata.json`'s `sessionName` when set, or a unique name agreed with the User). Name the Jira statuses for claimable, in progress and complete. Use the agreed review arrangements to identify who can approve Stage advancement.
 
 Group requirements and design choices by subject. Draw on the full range of Markdown, including headings, paragraphs, lists and tables. Choose the forms that make each subject easy for the User to review and the Manager to find during implementation. Name the repositories, folders or files in scope and the sources that govern the work. Include any agreed details, such as a branch or version, that distinguish the intended source from other copies. Record agreed behavior, formats, schemas, interface contracts, constraints and acceptance criteria once, with the decisions they concern. Include brief reasons and relevant alternatives. Name who will settle open choices.
 
-Record both version control decisions using headings or brief prose suited to the project: whether deliverables use version control (repositories, branch and commit conventions, and location, commit, integration and publication constraints when applicable) and whether and how APM session documents are version controlled. Carry their effects on work and sequencing into the Plan.
+Record both version control decisions using headings or brief prose suited to the project: whether deliverables use version control (repositories, branch and commit conventions, and location, commit, integration and publication constraints when applicable) and whether and how APM session documents are version controlled, including their commit timing. Carry their effects on work and sequencing into the Plan.
 
-Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories' locations in the workspace, in that agreement.
+Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories, in that agreement. By default, the Manager commits APM session documents locally as each change completes and pushes them, with the Confluence and Jira updates, at Stage close, at a teammate handoff and at session close.
 
 Write each note as a separate list item. Frame notes as observations. Include context that applies across design subjects, such as shared assumptions, reasons, open choices or later-session scope. For a relevant alternative, explain why it still matters, when it applies and whether the choice is open or settled.
 
@@ -53,7 +53,7 @@ Organize the work by assignment, Task result and Stage milestone.
 
 Assume APM's defaults: the Manager prepares workspaces, handles integration and pushing for version-controlled changes, uses subagents for substantial implementation and reviews results, and handles contained fixes and final checks directly. Workers work in prepared workspaces, follow any commit instructions in their Task Prompts and may delegate selected parts. Record only session-specific arrangements or departures from defaults, such as agreed User involvement, Worker assignments or direct Manager implementation. Leave subagent grouping and routine independent reviews to the implementation roles.
 
-Identify what can start together, what needs an earlier result or outside prerequisite, and what lets affected work resume. Record the agreed response if prerequisites remain unresolved. Give each Task observable checks for its own result, with expected results, timing and who runs them. Identify required User or outside reviews, actions and credentials. Say when affected work pauses for their input.
+Identify what can start together, what needs an earlier result or outside prerequisite, and what lets affected work resume. Record the agreed response if prerequisites remain unresolved. Give each Task observable checks that exercise its result as it will be used, with expected results, timing and who runs them. Identify required User or outside reviews, actions and credentials. Say when affected work pauses for their input.
 
 Write each note as a separate list item. Frame notes as observations and recommendations. State agreed involvement, review points, timing, update frequency, shared constraints and additional Stage checks as facts when they span Tasks. Keep Task instructions in their fields and link to those fields or the Spec for details. For later sessions, record relevant sequencing and prerequisites and refer to the Spec for scope.
 
@@ -106,7 +106,7 @@ The Spec is `.apm/spec.md`.
 
 The Plan is `.apm/plan.md`.
 
-Leave `Jira Epic` cells empty until the Plan is approved and the Epics are created.
+Leave `Jira Stage` cells empty until the Plan is approved and the Stages are created.
 
 ```markdown
 # APM Plan — <session name>
@@ -122,13 +122,19 @@ Leave `Jira Epic` cells empty until the Plan is approved and the Epics are creat
 
 ## Stages
 
-| Stage | Name | Tasks | Agents | Jira Epic |
-|-------|------|-------|--------|-----------|
-| 1 | <Name> | <Task IDs> | <Assigned agents> | [<key>](<Epic URL>) |
+| Stage | Name | Tasks | Agents | Jira Stage |
+|-------|------|-------|--------|------------|
+| 1 | <Name> | <Task IDs> | <Assigned agents> | [<key>](<Stage URL>) |
 
 ## Notes
 
 - <Agreement, observation or recommendation that spans Tasks per §3>
+
+### Teammates
+
+| Teammate | Role in this session | Machines and workspaces |
+|----------|----------------------|-------------------------|
+| [<Name>](<Atlassian profile URL>) | <Role> | <Names agreed for sharing> |
 
 ## Stage 1: <Name>
 
@@ -146,5 +152,6 @@ Leave `Jira Epic` cells empty until the Plan is approved and the Epics are creat
 ```
 
 - List `manager` and each Worker in the `Agents` table. Name each Stage for its main result.
+- List every teammate taking part in the `Teammates` table, with the machine and workspace names they agree to share. Elsewhere in the Spec and Plan, write "the User" for whichever teammate runs the session.
 - List only direct dependencies. Name the earlier Task, what result or finding it is expected to provide, and how the later Task will use it. Use Same-Agent when both Tasks have the same assignee and Cross-Agent when they have different assignees.
 - Reference Spec requirements and design decisions in `Guidance` for the Manager to carry into the Task Prompt. Write ordered, Task-specific steps that produce and check the result. Refer to shared procedures for common details. State the question, sources and required evidence for any research step.

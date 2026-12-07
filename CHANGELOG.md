@@ -2,6 +2,26 @@
 
 `apm-atlassian` versions its template releases using [Semantic Versioning](https://semver.org/). Entries follow [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## v1.1.0 - 2026-12-07
+
+Built on top of upstream [APM](https://github.com/sdi2200262/agentic-project-management) `v1.3.1`. Requires APM CLI `1.0.5` or later.
+
+### Changed
+
+- **Jira Session and Stages.** Each session is a `Session` work item with a `Stage` work item for each Stage. These custom work types replace the Epic per Stage. Set them up under **Space settings → Work types** in the Jira space.
+- **Push at Stage boundaries.** The Manager pushes session documents and updates Confluence and Jira at Stage close, handoff and session close.
+
+### Added
+
+- **Session pages.** Each session has a Confluence page with the Spec and Plan under it. The space home lists every session. The Session Summary goes on the session page at close.
+- **Setup check.** Agents check the Atlassian setup and guide you through anything missing.
+- **Teammates.** The Plan lists the teammates. Coordination documents name the teammate acting as the User and keep their preferences apart.
+- **Startup notice.** Agents say at startup that the session uses the Atlassian customization.
+
+### Fixed
+
+- Includes the APM `v1.3.1` fixes.
+
 ## v1.0.0 - 2026-11-30
 
 Built on upstream [APM](https://github.com/sdi2200262/agentic-project-management) `v1.3.0`. Requires APM CLI `1.0.5` or later.
