@@ -52,7 +52,7 @@ When waiting, state what is pending, what allows work to resume and who acts nex
 
 Write APM session documents for the readers and purpose named in their guides. They can consult permitted sources but do not share your conversation. Use a concise, explicit and direct style:
 
-- **Content.** Use plain English and keep only what the reader needs to understand the work, decide, act or resume. Because APM session documents are shared with teammates through Bitbucket, keep credentials out of them.
+- **Content.** Use plain English and keep only what the reader needs to understand the work, decide, act or resume.
 - **Terms.** Other agents read your messages and documents without your conversation. Explain names and terms specific to the work the first time you use them, including any that came up only in your conversation. The reading agent's own instructions already explain APM's terms and procedures, so use the terms as given and describe a procedure only where an agreement with the User changes how it applies.
 - **Structure.** Follow prescribed headings, fields, labels and formats so agents and the CLI can parse the record reliably. Keep each section on one subject; use compact lists or tables where they make information easier to find.
 - **Sources.** Keep each kind of information in one authoritative home. State essential requirements, decisions, results and limits directly. Include essential context in self-contained prompts and consequential findings in reports and summaries; summarize supporting detail and link its source. Preserve required contracts, validation counts and unrun checks. Exceed suggested lengths only when required information needs the space.

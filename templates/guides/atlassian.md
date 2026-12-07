@@ -13,7 +13,7 @@ This customization relies on a setup each team makes once:
 
 Use the direct tools and app-specific search for the agreed spaces. Follow the tool descriptions to resolve the site and account. If any part of the setup is missing or differs, tell the User what you found, pause the affected work and guide them through the setup. For the work types, the User opens **Space settings → Work types** in the Jira space, renames the parent work type to `Session`, and adds or renames a standard work type as `Stage`. For tools or access, link the [Atlassian MCP setup guide](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/). Check again once the User confirms.
 
-Before sharing, check the destination and audience. Share only material agreed for that audience. Keep credentials out of Confluence and Jira.
+Before sharing, check the destination and audience. Share only material agreed for that audience.
 
 ## 2. Session Layout
 
