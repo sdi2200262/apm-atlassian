@@ -21,6 +21,8 @@ Before the first session, set up the Atlassian side once. You can reuse it for l
 3. Set up [Atlassian MCP](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) in each assistant, with access to both spaces.
 4. Create a Bitbucket repository for `.apm/` and give teammates access to it.
 
+The Planner checks this setup when it starts. If the Planner or Manager finds something missing, it pauses and guides you through it.
+
 Requires APM CLI `1.0.5` or later. Initialize the session from the workspace:
 
 ```sh
