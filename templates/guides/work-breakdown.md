@@ -31,7 +31,7 @@ In `Notes`, record the Atlassian site, Confluence space, Jira project, intended 
 
 Group requirements and design choices by subject. Draw on the full range of Markdown, including headings, paragraphs, lists and tables. Choose the forms that make each subject easy for the User to review and the Manager to find during implementation. Name the repositories, folders or files in scope and the sources that govern the work. Include any agreed details, such as a branch or version, that distinguish the intended source from other copies. Record agreed behavior, formats, schemas, interface contracts, constraints and acceptance criteria once, with the decisions they concern. Include brief reasons and relevant alternatives. Name who will settle open choices.
 
-Record both version control decisions using headings or brief prose suited to the project: whether deliverables use version control (repositories, branch and commit conventions, and location, commit, integration and publication constraints when applicable) and whether and how APM session documents are version controlled. Carry their effects on work and sequencing into the Plan.
+Record both version control decisions using headings or brief prose suited to the project: whether deliverables use version control (repositories, branch and commit conventions, and location, commit, integration and publication constraints when applicable) and whether and how APM session documents are version controlled, including their commit timing. Carry their effects on work and sequencing into the Plan.
 
 Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories' locations in the workspace, in that agreement.
 
