@@ -1,27 +1,55 @@
 # APM {VERSION} - Atlassian Guide
 
-For the Planner and Manager. Check access per §1 before publishing the Spec and Plan to Confluence or working with Stage Epics in Jira.
+For the Planner, the Manager and agents writing a Session Summary. This guide describes how an APM session is laid out in Confluence and Jira and how to work with it. Your role instructions say when to use each section. Check access per §1 before working in Confluence or Jira.
 
 ## 1. Access
 
-Use the direct tools and app-specific search for the agreed Confluence space and Jira project. Follow the tool descriptions to resolve the site and account. Before sharing, check the destination and audience. Share only material agreed for that audience. Keep credentials and personal setup out of Confluence and Jira.
+Use the direct tools and app-specific search for the agreed Confluence space and Jira space. Follow the tool descriptions to resolve the site and account. The Jira space needs a parent `Session` work type and a standard `Stage` work type. If either is missing, ask the User to add it in the space's work type settings. Before sharing, check the destination and audience. Share only material agreed for that audience. Keep credentials and personal setup out of Confluence and Jira.
 
 If you lack a tool or access, tell the User what is blocked and pause that action. Link the [Atlassian MCP setup guide](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/).
 
-## 2. Publish the Spec, Plan and Stage Epics
+## 2. Session Layout
 
-When an ID or key is missing, search for the item in the agreed space or project before creating it. Reuse a confirmed match. After an uncertain create, check again before retrying. Search can lag. If the result is still unclear, tell the User what you checked and wait.
+Each session has one page in Confluence and one `Session` work item in Jira, called the Jira Session below. The Markdown documents on the shared APM branch are authoritative. Confluence and Jira hold copies and links.
+
+When an ID or key is missing, search for the item in the agreed space before creating it. Reuse a confirmed match. After an uncertain create, check again before retrying. Search can lag. If the result is still unclear, tell the User what you checked and wait.
 
 ### 2.1 Confluence Pages
 
-Publish to Confluence when a page's content or links change. Use the session name and document kind in each title. Save each confirmed page link and ID in its source document's `Notes` and update by that ID. Keep those fields in Markdown only. Link the Plan to the Spec. Once the Epics exist, link each from its Stage in the Plan and from relevant sections of the Spec. Check the pages and use source links the audience can open. Use page comments for review and apply agreed changes to Markdown. Reconcile unexpected page edits before replacing content.
+The session page sits under the space home and is titled with the session name. It has the label `apm-session` and a Content Properties table with these fields:
 
-### 2.2 Stage Epics
+| Field | Content |
+|-------|---------|
+| Session ID | The session ID |
+| Status | Planning, Active, Closed or Archived |
+| Dates | The start date, and the end date once the session closes |
+| Spec | A link to the Spec page |
+| Plan | A link to the Plan page |
+| Jira | A link to the Jira Session |
+| Documents | A Bitbucket link to the session documents: the shared APM branch while the session runs, and the archive commit after archival |
 
-Update existing Epics by their saved keys. Use the session name and Stage number to identify each Epic. Leave new Epics unassigned and verify the result. As soon as a key is confirmed, link it in the Plan's `Stages` table. Add the Confluence Plan link to the Epic if missing. Keep assignment and status when updating Epic content.
+The space home introduces the space for its readers:
 
-## 3. Check or Update a Stage Epic
+- one sentence on what the space is for
+- a short paragraph on how sessions are laid out: the session page with the Spec and Plan under it, the Jira Session with its Stages, and the Bitbucket repository holding the session documents
+- a **Sessions** section with a Content Properties Report for the `apm-session` label in this space, newest first, so it lists every session
 
-Read the Epic by its key in the Plan and compare its assignee's account ID with the signed-in teammate's ID before taking over, dispatching or transitioning it. Pause if the assignment differs, if the status is neither claimable nor in progress, or if a Stage already underway is not in progress.
+Set up the home this way if it lacks this layout, keeping any content the team added.
 
-To start a Stage, transition the Epic to the agreed in-progress status if it is still claimable. To close a Stage, skip the transition if the Epic is already at the agreed complete status. Whenever a transition is needed, list the available transitions, apply the agreed one and verify the result. On an uncertain response, read the Epic before retrying, and pause dependent work if you cannot confirm the result.
+The Spec and Plan are child pages of the session page, titled with the session name and document kind. Save each confirmed page link and ID in its source document's `Notes` and update by that ID. Keep those fields in Markdown only.
+
+Publish a page again when its content or links change. Turn links between the Spec and Plan into their Confluence page links, and other relative links into Bitbucket links at a branch or commit the audience can open. Link the Plan to the Spec. Once the Jira items exist, link the Jira Session from the Spec and each Stage's work item from its row in the Plan. Check the published pages and their links. For a small change to a page that holds macros, edit only the changed parts when the tool allows it. Use page comments for review and apply agreed changes to Markdown. Reconcile unexpected page edits before replacing content.
+
+### 2.2 Jira Session and Stages
+
+The Jira Session is titled with the session name and links the session page. Each approved Stage has one `Stage` work item under it, titled `Stage <N>: <Name>`, with a link to the Confluence Plan. Leave new Stages unassigned; a teammate claims a Stage by becoming its assignee. Save the Jira Session key in the Spec's `Notes`, and link each confirmed Stage key in the Plan's `Stages` table as soon as it is confirmed. Update existing items by their saved keys. Check each Stage's parent, and add the Plan link only when it is missing. Keep assignment and status when updating content. APM Tasks stay in the Plan and Tracker.
+
+## 3. Check or Update a Stage
+
+Read the Stage by its key in the Plan and compare its assignee's account ID with the signed-in teammate's ID before taking over, dispatching or transitioning it. Pause if the assignment differs, if the status is neither claimable nor in progress, or if a Stage already underway is not in progress.
+
+To start a Stage, transition it to the agreed in-progress status if it is still claimable. To close a Stage, skip the transition if it is already at the agreed complete status. Whenever a transition is needed, list the available transitions, apply the agreed one and verify the result. On an uncertain response, read the Stage before retrying, and pause dependent work if you cannot confirm the result.
+
+## 4. Session Close
+
+When the session closes, move the Jira Session to the agreed complete status. Set the session page's Status to Closed and add the end date. When a Session Summary exists, publish it in full as the first section of the session page, above the properties. Keep its frontmatter in Markdown only and turn its links into Confluence or Bitbucket links per §2.1. After archival, set the Status to Archived and point Documents at the archive commit. Verify the page, its links and the Jira status.

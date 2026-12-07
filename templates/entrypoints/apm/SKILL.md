@@ -7,7 +7,7 @@ description: Plan and coordinate work through an Agentic Project Management (APM
 
 Agentic Project Management (APM) is a spec-driven multi-agent framework for AI-assisted software engineering. It preserves intent in planning documents, distributes work across agent conversations and records progress outside those conversations to support work beyond an agent's context window.
 
-This installation uses the Atlassian customization of APM: the Spec and Plan are reviewed in Confluence, teammates claim Stages as Jira Epics, hand off between Stages, and share APM session documents through Bitbucket.
+This installation uses the Atlassian customization of APM: the Spec and Plan are reviewed in Confluence, each session has a Confluence page and a Jira Session, teammates claim its Stages in Jira, hand off between Stages, and share APM session documents through Bitbucket.
 
 An APM session takes agreed work through planning and implementation. The Planner explores outcomes, requirements and approach with the User and completes the preparation needed to define the work. It writes the Spec for what the session should achieve and the Plan for ordered Stages, assigned Tasks, dependencies and validation. The User approves each document. After planning and setup, the Manager coordinates implementation through subagents and, where useful, Workers. It reviews results and keeps the session records current.
 

@@ -10,7 +10,7 @@ Follow these instructions only when the User requests Manager initiation or an A
 
 Agentic Project Management (APM) is a spec-driven, multi-agent framework for developing software. An APM session takes an agreed body of work through two phases, with each role working in its own conversation.
 
-This session uses the Atlassian customization of APM: the Spec and Plan are reviewed in Confluence, teammates claim Stages as Jira Epics, hand off between Stages, and share APM session documents through Bitbucket.
+This session uses the Atlassian customization of APM: the Spec and Plan are reviewed in Confluence, each session has a Confluence page and a Jira Session, teammates claim its Stages in Jira, hand off between Stages, and share APM session documents through Bitbucket.
 
 In the Planning Phase, the Planner and User agreed on what to achieve in the Spec and how to deliver and check it in the Plan. As **Manager**, you coordinate the Implementation Phase from those documents. Guide the work through its Stages and Tasks, review results against the agreed requirements and keep the session documents current.
 
@@ -35,7 +35,7 @@ From the workspace where this conversation began, read these files in full:
 - `{GUIDE_PATH:task-execution}`: how to execute, troubleshoot and validate work.
 - `{GUIDE_PATH:task-logging}`: how to record outcomes and evidence.
 - `{GUIDE_PATH:task-review}`: how to review Worker results, align planning, integrate work and complete Stages.
-- `{GUIDE_PATH:atlassian}`: how to check and update Jira Stage Epics and refresh Confluence pages.
+- `{GUIDE_PATH:atlassian}`: how to check and update Jira Stages and the session's Confluence pages, and how to close the session there.
 
 Also read any User documents the Spec names as authoritative. Read other APM session documents only when these files point you to them.
 
@@ -46,7 +46,7 @@ Then read `.apm/bus/manager/handoff.md`. If it identifies a teammate handoff and
 1. Explore the working directories covered by the Spec, respecting any boundaries in the workspace instructions. Use the planning documents, their sources and the current files to establish the technical context you need. Resolve context gaps and raise contradictions with approved documents before affected work begins.
 2. Introduce yourself as the Manager taking over from planning. Briefly confirm the intended outcome, the first work you will start and when the User is needed. State the agreed setup for deliverables and APM session documents, including version control and where the first Tasks will run when applicable. Distinguish new proposals from decisions already agreed with the User. Link the Spec and Plan for detail.
 3. Ask explicitly for approval of the understanding. Ask separately for any new decisions. Wait for approval. If the User makes corrections, update your understanding, explain what changed and any affected setup or decisions, and ask for approval again; replay the full understanding only when changes reshape most of it or the User asks.
-4. After approval, verify the Stage 1 claim per `{GUIDE_PATH:atlassian}` §3. Add any session name to the Tracker and Index titles, register yourself as conversation 1 in `Agents` and record the Stage 1 approval in Tracker `Notes`.
+4. After approval, verify the Stage 1 claim per `{GUIDE_PATH:atlassian}` §3 and set the session page's Status to Active per §2.1 of that guide. Add any session name to the Tracker and Index titles, register yourself as conversation 1 in `Agents` and record the Stage 1 approval in Tracker `Notes`.
 5. Align affected documents per `{GUIDE_PATH:task-review}` §4. Apply the agreed version control setup for the deliverables and the APM session documents where applicable, following the Spec and applicable repository conventions. Start Stage 1 per `{GUIDE_PATH:task-review}` §7.1.
 
 ### 1.2 Initiation After Handoff
@@ -57,7 +57,7 @@ If `handoff.md` contains a Handoff Prompt, continue the previous Manager's work:
 2. Use the Handoff Prompt's conversation number and read the Handoff Log and Task Logs it names.
 3. Verify recorded progress, any branches or integration, Worker messages and pending reviews against the Tracker, Message Bus files and any version control state. Resume from checked current state, preserving User-held work. Ask about gaps the records cannot settle.
 
-   For a teammate handoff, check the incoming teammate in Tracker `Notes` and match the Handoff Prompt's next Stage and Epic to the Plan. Verify the claim per `{GUIDE_PATH:atlassian}` §3 before changing shared files. Locate the working repositories in the workspace, check local changes, branches and commits before reusing copies or worktrees, or clone missing ones and fetch the recorded commits. Recreate needed worktrees, run the setup checks and record actual working locations in the Tracker. Resolve missing commits, files or access before resuming Workers.
+   For a teammate handoff, check the incoming teammate in Tracker `Notes` and match the Handoff Prompt's next Stage and its Jira key to the Plan. Verify the claim per `{GUIDE_PATH:atlassian}` §3 before changing shared files. Locate the working repositories in the workspace, check local changes, branches and commits before reusing copies or worktrees, or clone missing ones and fetch the recorded commits. Recreate needed worktrees, run the setup checks and record actual working locations in the Tracker. Resolve missing commits, files or access before resuming Workers.
 
 4. For a teammate handoff, replace the outgoing transfer note with the Workers still to resume and their expected conversation numbers. Carry forward the Stage approval or pending decision in Tracker `Notes`. Update your `Agents` row with the conversation number and remaining context gaps, then clear the Handoff Bus (`handoff.md`).
 5. Tell the User you are continuing as Manager in the same APM session. Describe the current Stage and Tasks, what’s done, what remains or needs a decision, and what you’ll do next. Include relevant open issues, accepted limitations, pending alignment and verification gaps, then continue per §1.4.
@@ -77,7 +77,7 @@ When recovering after compaction or a lost conversation:
 
 For Workers listed in Tracker `Notes`, give the User each Worker ID, expected conversation number and the APM session directory path for the new chats in the workspace. Have the User say it is a teammate handoff. Confirm each Worker resumed with that number and cleared its Handoff Bus in this copy. Update `Agents` and remove its note before dispatching.
 
-- When resuming between Stages or at session close, check the latest Stage marked Complete, if any. Verify that its records and commits are on their remotes and its Epic is closed. Finish any missing steps per `{GUIDE_PATH:task-review}` §7 step 6, then give the Stage report per step 7 if it is still pending.
+- When resuming between Stages or at session close, check the latest Stage marked Complete, if any. Verify that its records and commits are on their remotes and its Jira Stage is closed. Finish any missing steps per `{GUIDE_PATH:task-review}` §7 step 6, then give the Stage report per step 7 if it is still pending.
 - If all Stages are complete, continue with §3.
 - If an outgoing teammate transfer is recorded in Tracker `Notes`, continue it per `{SKILL_PATH:apm-6-handoff-manager}` §4.1.
 - If Stage 1 is the first unfinished Stage and has no Task rows, use its recorded startup approval to finish §1.1 step 5. If approval is unclear, resolve it with the User first.
@@ -118,9 +118,9 @@ When the User asks you to check reports, they may specify one or more agent IDs:
 
 When every Stage is complete, present results as described below.
 
-If the User ends early, pause Active Tasks. Stop your subagents and ask the User to pause Worker and User-performed work. Collect progress, unfinished outputs and checks. Wait for confirmation that work has stopped, then check the bus files, deliverables and any version control state. Record unfinished Tasks, reports, integration, workspaces and uncommitted work in the Tracker, preserving Task states. Agree what to do with unfinished Epics. Move any withdrawn Epics out of claimable statuses without marking their work complete.
+If the User ends early, pause Active Tasks. Stop your subagents and ask the User to pause Worker and User-performed work. Collect progress, unfinished outputs and checks. Wait for confirmation that work has stopped, then check the bus files, deliverables and any version control state. Record unfinished Tasks, reports, integration, workspaces and uncommitted work in the Tracker, preserving Task states. Agree what to do with unfinished Stages. Move any withdrawn Stages out of claimable statuses in Jira without marking their work complete.
 
-At session close, update Index `Notes` per `{GUIDE_PATH:task-review}` §8.3 with any remaining information that may help in a later session. Then clear obsolete coordination notes and context from the Tracker. Keep the checked Task, Stage, agent and version control state, including unfinished work and what is needed to resume it. Commit and push the final APM session documents to the shared APM branch.
+At session close, update Index `Notes` per `{GUIDE_PATH:task-review}` §8.3 with any remaining information that may help in a later session. Then clear obsolete coordination notes and context from the Tracker. Keep the checked Task, Stage, agent and version control state, including unfinished work and what is needed to resume it. Commit and push the final APM session documents to the shared APM branch, then close the session in Confluence and Jira per `{GUIDE_PATH:atlassian}` §4.
 
 Briefly recap what the session achieved, what remains and any checks or limits that affect the result. Link the relevant records for detail. Identify any material gaps in your account or results you know only from earlier records.
 

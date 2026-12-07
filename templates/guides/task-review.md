@@ -64,7 +64,7 @@ You may correct one Task, add a dependency or an isolated Spec point, or propose
 
 3. Revise affected Spec and Plan sections in place, replacing superseded wording. Check related sections in both documents and update any the change affects. Record agreed changes to ongoing User involvement and coordination in the Plan, and update authorized workspace guidance. For new or revised Tasks, follow the prescribed format and give concrete work, outputs and checks. Reflect agreed involvement in responsibilities, Task size and review points. When reassigning, consider progress, retained knowledge and coordination demands. Preserve unrelated content.
 4. Align Task instructions with the updated documents. Update affected Tracker entries in place, including next actions and the reason for changes that affect coordination (§8.2). Preserve consequential decisions in the Stage Summary (§8.4) and update the Index when a change matters to later work (§8.3). Complete these updates before sending revised instructions, continuing affected work, waiting or handing off. Update your subagents directly. Ask the User to deliver Worker corrections per `{GUIDE_PATH:task-assignment}` §5.1, or use a follow-up for a reported attempt. Coordinate User-performed portions with the User.
-5. Update the affected Epics and publish the affected Confluence pages per `{GUIDE_PATH:atlassian}` §§2.1–2.2. For a removed Stage, record the disposition in Jira and move its Epic out of claimable statuses using the agreed workflow. Keep its link with the decision. Clear each publication note when its update is confirmed. Before retrying, verify the agreed Markdown edits and check what already succeeded.
+5. Update the affected Jira Stages and publish the affected Confluence pages per `{GUIDE_PATH:atlassian}` §§2.1–2.2. Add new Stages under the Jira Session. For a removed Stage, record the disposition in Jira and move its Stage out of claimable statuses using the agreed workflow. Keep its link with the decision. Clear each publication note when its update is confirmed. Before retrying, verify the agreed Markdown edits and check what already succeeded.
 
 For work cancelled, superseded or deferred beyond the session, retain its ID, disposition, reason and any replacement. Reconcile requirements, tables, dependencies and instructions so obsolete work is no longer actionable. After scope agreement, mark it Done and record its disposition in the Tracker and Stage Summary, distinct from delivery. Preserve existing logs; do not invent execution logs for unperformed work.
 
@@ -96,7 +96,7 @@ When every Task in a Stage is Done and no follow-up Task is pending:
    For Git work, record the repositories, branches and exact commits needed by later work in the Stage Summary.
 
 5. Once all Tasks are Done and required integration and verification are complete, replace their rows with `**Stage N:** Complete — [Summary](memory/stage-<NN>/stage-<NN>.summary.md)`. The Stage Summary retains accepted Partial outcomes and limits.
-6. Resolve pending Atlassian updates for the Stage. Make the recorded work commits fetchable on their agreed branches. Commit and push the Stage records to the shared APM branch, then close the Epic per `{GUIDE_PATH:atlassian}` §3. If a push is rejected because the branch advanced, fetch and check the changes and ownership before reconciling. If a step fails, record the blocker in Tracker `Notes` and resolve it before reporting completion or continuing.
+6. Resolve pending Atlassian updates for the Stage. Make the recorded work commits fetchable on their agreed branches. Commit and push the Stage records to the shared APM branch, then close the Jira Stage per `{GUIDE_PATH:atlassian}` §3. If a push is rejected because the branch advanced, fetch and check the changes and ownership before reconciling. If a step fails, record the blocker in Tracker `Notes` and resolve it before reporting completion or continuing.
 7. Briefly report the Stage and actual result, verification, remaining limits and consequential carryover. Resolve acceptance of remaining limits separately where needed.
 
 When every Stage is complete, follow the Manager's session-completion responsibilities. Otherwise continue with §7.1.
@@ -107,7 +107,7 @@ At a Stage boundary, if the User chooses a different teammate, follow `{SKILL_PA
 
 The approval at Manager startup covers Stage 1. For a later Stage, explain the work and ask explicitly before starting unless that Stage was already approved or a different arrangement was explicitly agreed. Do not infer permission from approval of the overall Plan. Record the Stage and the approval, approver or agreed arrangement in Tracker `Notes`, or record that approval is pending and wait.
 
-Verify the Jira claim and transition the Epic to in-progress per `{GUIDE_PATH:atlassian}` §3, and finish pending publication for the Stage. Then add the Stage Tasks per §8.1 and clear resolved `Notes` in the same Tracker edit. Dispatch per `{GUIDE_PATH:task-assignment}`.
+Verify the Jira claim and transition the Stage to in-progress per `{GUIDE_PATH:atlassian}` §3, and finish pending publication for the Stage. Then add the Stage Tasks per §8.1 and clear resolved `Notes` in the same Tracker edit. Dispatch per `{GUIDE_PATH:task-assignment}`.
 
 ## 8. Formats
 

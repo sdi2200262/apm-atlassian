@@ -12,7 +12,7 @@ When requested, write a short, dated account of the whole session and link the f
 
 Use these instructions in a new chat without adopting an APM role, or as the Manager at completion or early stopping. If you are the Planner or a Worker, tell the User and stop.
 
-Apply the session selection and metadata checks in `{SKILL_PATH:apm-communication}` before reading session documents.
+Apply the session selection and metadata checks in `{SKILL_PATH:apm-communication}` before reading session documents. Read `{GUIDE_PATH:atlassian}` §§1 and 4 for the Confluence and Jira steps.
 
 ## 1. Summary and Archive
 
@@ -20,7 +20,7 @@ Apply the session selection and metadata checks in `{SKILL_PATH:apm-communicatio
 2. Check the recorded state of Active Tasks, including subagent and User-performed work. Use the Manager’s or User’s confirmation that active work has stopped when it is still current. Otherwise ask the User to pause affected work and collect its current state before continuing.
 3. Check the planning documents, Tracker and Stage Summaries against the latest relevant Task Logs, Handoff Logs, deliverables and any version control state. Include unfinished worktrees where present. Follow earlier-attempt links as needed. Record material differences, validation gaps and any uncertainty from reconstructed context, with sources.
 4. Write `.apm/session.summary.md` per §2.1. Count unique Task IDs from the session records and ignore copies in worktrees. Summarize conclusions where they belong and link the evidence. Say which work you remember and which you reconstructed from files or a compaction summary. In a new chat, all of it comes from the files.
-5. Commit and push the summary to the shared APM branch. Link the saved summary, briefly state its conclusions and invite corrections. Apply any corrections the User gives and push them.
+5. Commit and push the summary to the shared APM branch, then publish it on the session page per `{GUIDE_PATH:atlassian}` §4. Link the saved summary and its Confluence copy, briefly state its conclusions and invite corrections. Apply any corrections the User gives, push them and refresh the page.
 6. If the User chose a summary only, stop after reporting it. CLI archival requires `.apm/metadata.json`. If it is missing, give the User the saved Bitbucket branch, explain that a later session can use those records as context, and stop. If they have not agreed to archival with its effects explained, explain what it would do in this session and ask whether to proceed:
    - The CLI copies active session records from `.apm/` to the same relative paths under `.apm/archives/<name>/`.
    - Any linked Git worktrees under `.apm/worktrees/` move to the archive’s `worktrees/` directory at the same relative paths. They keep their uncommitted changes and links to their source repositories.
@@ -30,7 +30,7 @@ Apply the session selection and metadata checks in `{SKILL_PATH:apm-communicatio
    Proceed only with the User's explicit agreement.
 7. Preserve the saved Bitbucket session branch; switch to or create a new branch (or follow the Spec's arrangement) before making archive commits. Ask for an archive name, or use the default: the session name, then the session ID, then a dated name. From the workspace, run `apm archive --force` for the selected session, with the optional `--name <name>`. If the CLI reports that the archive name exists, ask the User for another and rerun with `--name`. Continue only after the CLI confirms preservation and archival succeeded. If it reports a failure, show the obstacle and current paths, and follow its recovery guidance.
 8. Read `.apm/archives/index.md` and add the new archive at the top of the table that matches §2.2. If the index is missing, create it. If it exists without a matching table, leave its contents intact and append a table in the current format.
-9. Commit and push the archive records and active-file removals on that branch, keeping active and archived linked worktrees out of the Bitbucket repository’s index. Tell the User the archive's path and any relocated worktrees the CLI reported. To start a new session, the User runs `apm init` (or `apm custom`) and opens a new Planner conversation. Reuse the same `--session-dir` if continuing in that location.
+9. Commit and push the archive records and active-file removals on that branch, keeping active and archived linked worktrees out of the Bitbucket repository’s index. Update the session page for the archive per `{GUIDE_PATH:atlassian}` §4. Tell the User the archive's path and any relocated worktrees the CLI reported. To start a new session, the User runs `apm init` (or `apm custom`) and opens a new Planner conversation. Reuse the same `--session-dir` if continuing in that location.
 
 ### 1.1 Subagents
 

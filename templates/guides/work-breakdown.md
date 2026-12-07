@@ -18,16 +18,16 @@ Use this cycle for the Spec, then the Plan.
 
 1. Read the target file and write the draft using its format in §5. Reuse material that fits after checking it against current sources and decisions. Distinguish agreements, recommendations and open choices.
 2. Check the saved file's section order and required fields against its format. Use §2 or §3 to check the content against the approved understanding and any document already approved for this session.
-3. Publish the review draft and any earlier document changed in this revision per `{GUIDE_PATH:atlassian}` §2.1. Once the published copy is confirmed, link the file and its Confluence page. Highlight what the User needs to check before approving it per §2 or §3. Say what comes next, ask for explicit approval and wait.
+3. Publish the review draft and any earlier document changed in this revision per `{GUIDE_PATH:atlassian}` §2.1, creating the session page with the first draft and setting up the space home if it lacks the session layout. Once the published copy is confirmed, link the file and its Confluence page. Highlight what the User needs to check before approving it per §2 or §3. Say what comes next, ask for explicit approval and wait.
 4. If the User requests changes, even while approving, apply corrections to all affected documents, including earlier ones. Re-check each updated file per step 2, republish affected Confluence pages per `{GUIDE_PATH:atlassian}` §2.1, link each updated file and Confluence page, explain what changed and any affected sections or decisions, say what comes next, ask for explicit approval and wait.
 
-After Plan approval, create the Stage Epics, then refresh and verify the published links per `{GUIDE_PATH:atlassian}` §§2.1–2.2. Complete publication before passing the session to the Manager. Resolve any `AGENTS.md` changes per §4.
+After Plan approval, create the Jira Session and its Stages, then refresh and verify the published links per `{GUIDE_PATH:atlassian}` §§2.1–2.2. Complete publication before passing the session to the Manager. Resolve any `AGENTS.md` changes per §4.
 
 ## 2. Spec
 
 Write `.apm/spec.md` per §5.1 from the approved understanding of what the session will deliver. Reserve delivery arrangements for the Plan (§1).
 
-In `Notes`, record the Atlassian site, Confluence space, Jira project, intended audience and session name (using `metadata.json`'s `sessionName` when set, or a unique name agreed with the User). Name the Jira statuses for claimable, in progress and complete. Use the agreed review arrangements to identify who can approve Stage advancement.
+In `Notes`, record the Atlassian site, Confluence space, Jira space, intended audience and session name (using `metadata.json`'s `sessionName` when set, or a unique name agreed with the User). Name the Jira statuses for claimable, in progress and complete. Use the agreed review arrangements to identify who can approve Stage advancement.
 
 Group requirements and design choices by subject. Draw on the full range of Markdown, including headings, paragraphs, lists and tables. Choose the forms that make each subject easy for the User to review and the Manager to find during implementation. Name the repositories, folders or files in scope and the sources that govern the work. Include any agreed details, such as a branch or version, that distinguish the intended source from other copies. Record agreed behavior, formats, schemas, interface contracts, constraints and acceptance criteria once, with the decisions they concern. Include brief reasons and relevant alternatives. Name who will settle open choices.
 
@@ -106,7 +106,7 @@ The Spec is `.apm/spec.md`.
 
 The Plan is `.apm/plan.md`.
 
-Leave `Jira Epic` cells empty until the Plan is approved and the Epics are created.
+Leave `Jira Stage` cells empty until the Plan is approved and the Stages are created.
 
 ```markdown
 # APM Plan — <session name>
@@ -122,9 +122,9 @@ Leave `Jira Epic` cells empty until the Plan is approved and the Epics are creat
 
 ## Stages
 
-| Stage | Name | Tasks | Agents | Jira Epic |
-|-------|------|-------|--------|-----------|
-| 1 | <Name> | <Task IDs> | <Assigned agents> | [<key>](<Epic URL>) |
+| Stage | Name | Tasks | Agents | Jira Stage |
+|-------|------|-------|--------|------------|
+| 1 | <Name> | <Task IDs> | <Assigned agents> | [<key>](<Stage URL>) |
 
 ## Notes
 
