@@ -14,7 +14,10 @@ workspace/
     .apm/
 ```
 
-Before the first session, set up the Atlassian side once. You can reuse it for later sessions:
+Each team sets up Confluence, Jira, Atlassian MCP and Bitbucket once before its first session.
+
+<details>
+<summary>Setup</summary>
 
 1. Choose a Confluence space and a team-managed Jira space.
 2. In the Jira space, open **Space settings → Work types**. Rename the parent work type (Epic) to `Session`, and add or rename a standard work type as `Stage`. Keep the To Do → In Progress → Done workflow. APM uses only these two types, so remove the others or add your own as you like. See [Set up work types in team-managed spaces](https://support.atlassian.com/jira-software-cloud/docs/set-up-issue-types-in-team-managed-projects/).
@@ -22,6 +25,8 @@ Before the first session, set up the Atlassian side once. You can reuse it for l
 4. Create a Bitbucket repository for `.apm/` and give teammates access to it.
 
 The Planner checks this setup when it starts. If the Planner or Manager finds something missing, it pauses and guides you through it.
+
+</details>
 
 Requires APM CLI `1.0.5` or later. Initialize the session from the workspace:
 
