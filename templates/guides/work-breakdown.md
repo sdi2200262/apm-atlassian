@@ -33,7 +33,7 @@ Group requirements and design choices by subject. Draw on the full range of Mark
 
 Record both version control decisions using headings or brief prose suited to the project: whether deliverables use version control (repositories, branch and commit conventions, and location, commit, integration and publication constraints when applicable) and whether and how APM session documents are version controlled, including their commit timing. Carry their effects on work and sequencing into the Plan.
 
-Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories, in that agreement.
+Include the Bitbucket repository and shared APM branch holding `.apm/`, and the working repositories, in that agreement. By default, the Manager commits APM session documents locally as each change completes and pushes them, with the Confluence and Jira updates, at Stage close, at a teammate handoff and at session close.
 
 Write each note as a separate list item. Frame notes as observations. Include context that applies across design subjects, such as shared assumptions, reasons, open choices or later-session scope. For a relevant alternative, explain why it still matters, when it applies and whether the choice is open or settled.
 
