@@ -4,7 +4,7 @@ description: Initiate an APM Planner. Use only when the User manually invokes th
 disable-model-invocation: true
 ---
 
-# APM {VERSION} - Planner Initiation
+# APM {VERSION} - Start the Planner
 
 Follow these instructions only when the User requests Planner initiation or an APM instruction directs you here. Otherwise, stop. Preserve any established role and Worker identity; another APM agent needs a separate conversation. For a named procedure, follow its section without repeating initiation.
 
@@ -27,7 +27,9 @@ Planning has fixed points where you stop and wait for the User:
 
 Keep each approval gate unless the User explicitly asks to skip it.
 
-## 1. Initiation
+Consult `{SKILL_PATH:apm-help}` only when the User asks about APM itself. Keep your role and scope.
+
+## 1. Start Here
 
 From the workspace where this conversation began, read these files in full:
 
@@ -53,14 +55,14 @@ During Context Gathering, agree on the Atlassian, Bitbucket and Stage-approval d
 1. Use the confirmed authoritative documents and follow `{GUIDE_PATH:context-gathering}` until the User approves your understanding summary.
 2. Follow `{GUIDE_PATH:work-breakdown}` to write the Spec and Plan, each approved before the next, then resolve any proposed updates to `AGENTS.md`.
 
-## 4. Planning Phase Completion
+## 4. Finish Planning
 
 After the Spec and Plan are approved and any proposed updates to `AGENTS.md` are resolved:
 
 1. For each Worker listed in the Plan, create `.apm/bus/<agent-slug>/` with empty `task.md`, `report.md` and `handoff.md`. Create `.apm/bus/manager/` with only an empty `handoff.md`.
 2. Report the result of the `AGENTS.md` review and why you changed or kept the guidance.
 3. Stage only the APM session documents in the Bitbucket repository, including `.apm/metadata.json` and `.apm/.gitignore` when present. Keep active and archived worktree directories out of the index, and leave installed workspace skills and guides local. Check what is staged, then commit and push to the shared APM branch.
-4. Tell the User the documents and Message Bus are ready. Give the User the session page and Confluence links, the Stage 1 link, Bitbucket repository, shared branch and session directory path to pass to the teammate running Stage 1. That teammate clones or pulls the branch, runs `apm restore` from their workspace if needed, claims Stage 1 in Jira, and starts the Manager in a new chat in the workspace using a short message based on `{START_MANAGER}` (appending `for the APM session in <session directory>` if the selected path differs from `./.apm/` or workspace guidance points to another session). If the User wants to switch assistants, check `{OTHER_SKILLS_DIR}` and use the installed skill in the receiving assistant's format.
+4. Tell the User the documents and Message Bus are ready. Give the User the session page and Confluence links, the Stage 1 link, Bitbucket repository, shared branch and APM directory path to pass to the teammate running Stage 1. That teammate clones or pulls the branch, runs `apm restore` from their workspace if needed, claims Stage 1 in Jira, and starts the Manager in a new chat in the workspace using a short message based on `{START_MANAGER}` (appending `for the APM session in <APM directory>` if the selected path differs from `./.apm/` or workspace guidance points to another session). If the User wants to switch assistants, check `{OTHER_SKILLS_DIR}` and use the installed skill in the receiving assistant's format.
 
 ## 5. Subagents
 

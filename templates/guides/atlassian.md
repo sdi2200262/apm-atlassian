@@ -9,7 +9,7 @@ This customization relies on a setup each team makes once:
 - a Confluence space and a team-managed Jira space agreed for the session
 - two custom work types in the Jira space: `Session` at the parent level and `Stage` at the standard level, each with claimable, in-progress and complete statuses. They take the place of Jira's default types, such as Epic and Task, so look for these names rather than the defaults.
 - Atlassian MCP in each assistant, with access to both spaces
-- a Bitbucket repository for the APM session directory
+- a Bitbucket repository for the APM directory
 
 Use the direct tools and app-specific search for the agreed spaces. Follow the tool descriptions to resolve the site and account. If any part of the setup is missing or differs, tell the User what you found, pause the affected work and guide them through the setup. For the work types, the User opens **Space settings → Work types** in the Jira space, renames the parent work type to `Session`, and adds or renames a standard work type as `Stage`. For tools or access, link the [Atlassian MCP setup guide](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/). Check again once the User confirms.
 

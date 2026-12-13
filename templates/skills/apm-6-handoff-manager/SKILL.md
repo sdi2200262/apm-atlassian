@@ -37,9 +37,9 @@ Write `.apm/bus/manager/handoff.md` per §5.2. Use paths per `{SKILL_PATH:apm-co
 
 Record what work the User holds, any assistance needed, where to resume and what allows work to resume. Carry forward agreed review points, pending decisions and accepted limits with evidence links.
 
-## 4. Continuation Instructions
+## 4. Resume in a New Chat
 
-Briefly recap what passes on, pending decisions or checks, and the next action. Give the User a short message based on `{START_MANAGER}` to send in a new chat in the workspace. Append `for the APM session in <session directory>. Continue the Handoff.` Use the workspace-relative path, including `./.apm/` when selected. You may link the files for optional review.
+Briefly recap what passes on, pending decisions or checks, and the next action. Give the User a short message based on `{START_MANAGER}` to send in a new chat in the workspace. Append `for the APM session in <APM directory>. Continue the Handoff.` Use the workspace-relative path, including `./.apm/` when selected. You may link the files for optional review.
 
 By default your preparation ends here: wait while the User completes delivery to the new conversation. Do not claim to transfer yourself. Follow a different coordination mechanism only when explicitly agreed with the User.
 
@@ -52,7 +52,7 @@ By default your preparation ends here: wait while the User completes delivery to
    - In `Current State`, give or link the repository URLs, agreed workspace-relative locations, branches and exact commits to fetch. Note what is merged and what still needs integration. Identify any worktrees to recreate by repository, path, branch and commit.
    - In `Next Action`, give or link the setup steps, relevant test environment, and any build or evidence the next Stage needs. Say where to obtain local inputs or access.
 
-4. Verify that the commits named in the Handoff Prompt are fetchable. Commit and push the Manager and Worker Handoff files and shared APM session documents to the shared APM branch. After the push, tell the User to end work in the outgoing chats and pass the next Stage's Jira link, Bitbucket repository, shared branch and session directory path to the incoming teammate. The incoming teammate pulls the branch, runs `apm restore` from their workspace if needed, claims the Stage in Jira, and opens a new Manager chat in the workspace naming the session directory and branch and saying it is a teammate handoff. Stop work in this chat.
+4. Verify that the commits named in the Handoff Prompt are fetchable. Commit and push the Manager and Worker Handoff files and shared APM session documents to the shared APM branch. After the push, tell the User to end work in the outgoing chats and pass the next Stage's Jira link, Bitbucket repository, shared branch and APM directory path to the incoming teammate. The incoming teammate pulls the branch, runs `apm restore` from their workspace if needed, claims the Stage in Jira, and opens a new Manager chat in the workspace naming the APM directory and branch and saying it is a teammate handoff. Stop work in this chat.
 
 ## 5. Formats
 
@@ -89,7 +89,7 @@ handoff_log: <path of the Handoff Log>
 
 # Manager Handoff Prompt - Conversation <number + 1>
 
-APM session directory: <workspace-relative path to the selected APM session directory>
+APM directory: <workspace-relative path to the selected APM directory>
 
 <What to read: the Handoff Log and the Task Logs the next conversation needs, by path>
 
