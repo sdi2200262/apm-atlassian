@@ -28,16 +28,18 @@ The Planner checks this setup when it starts. If the Planner or Manager finds so
 
 </details>
 
-Requires APM CLI `1.0.5` or later. Initialize the session from the workspace:
+Requires APM CLI `1.1.0` or later. Initialize the session from the workspace:
 
 ```sh
 apm custom -r sdi2200262/apm-atlassian --session-dir my-project-apm --name "My Session"
 ```
 
-Teammates clone or pull the shared Bitbucket branch, then restore the declared skills and guides in their workspace:
+Teammates clone or pull the shared Bitbucket branch, then restore the workspace instructions from session metadata:
 
 ```sh
 apm restore --session-dir my-project-apm
 ```
 
-See upstream APM's [security policy](https://github.com/sdi2200262/agentic-project-management/blob/main/SECURITY.md) and [contributing guide](https://github.com/sdi2200262/agentic-project-management/blob/main/CONTRIBUTING.md) for custom-repository security and template contribution rules.
+Every target includes built-in help (`apm-help`, or `apm` in single-skill targets), so you can ask your agent about APM, Atlassian setup or migration in a new chat or during a session.
+
+See upstream APM's [customisation reference](https://github.com/sdi2200262/agentic-project-management/blob/main/CUSTOMISATION.md), [security policy](https://github.com/sdi2200262/agentic-project-management/blob/main/SECURITY.md) and [contributing guide](https://github.com/sdi2200262/agentic-project-management/blob/main/CONTRIBUTING.md) for template development and custom-repository security rules.

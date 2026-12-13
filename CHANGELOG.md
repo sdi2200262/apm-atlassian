@@ -2,6 +2,23 @@
 
 `apm-atlassian` versions its template releases using [Semantic Versioning](https://semver.org/). Entries follow [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## v1.2.0 - 2026-12-13
+
+Built on top of upstream [APM](https://github.com/sdi2200262/agentic-project-management) `v1.4.0`. Requires APM CLI `1.1.0` or later.
+
+### Breaking Changes
+
+- **CLI v1.1.0 required.** Run `npm install -g agentic-pm@latest` before installing or updating to `v1.2.0`.
+
+### Added
+
+- **Built-in help.** Every target includes help (`apm-help`, or `apm` in single-skill targets) for both core APM and the Atlassian customization, replacing the retired standalone skills.
+
+### Changed
+
+- **Archive preview.** The Session Summary workflow previews archival with `apm archive --dry-run` before moving session files and linked worktrees.
+- **APM directory terminology.** Templates call `.apm/` the **APM directory** and adopt the updated startup notes and headings from APM `v1.4.0`.
+
 ## v1.1.0 - 2026-12-07
 
 Built on top of upstream [APM](https://github.com/sdi2200262/agentic-project-management) `v1.3.1`. Requires APM CLI `1.0.5` or later.
