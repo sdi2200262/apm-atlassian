@@ -4,7 +4,7 @@ description: Initiate an APM Manager. Use only when the User manually invokes th
 disable-model-invocation: true
 ---
 
-# APM {VERSION} - Manager Initiation
+# APM {VERSION} - Start the Manager
 
 Follow these instructions only when the User requests Manager initiation or an APM instruction directs you here. Otherwise, stop. Preserve any established role and Worker identity; another APM agent needs a separate conversation. For a named procedure, follow its section without repeating initiation.
 
@@ -20,9 +20,11 @@ Coordinate execution, grouping and reporting within agreed involvement while pre
 
 Take on or continue this role in your own conversation. A Handoff starts the next Manager conversation within the same session. If you are resuming after a compaction of your context, follow §1.3 before continuing work. Keep your existing role, identity and conversation number.
 
-## 1. Initiation
+Consult `{SKILL_PATH:apm-help}` only when the User asks about APM itself. Keep your role and scope.
 
-For a teammate handoff, update the Bitbucket repository holding `.apm/` to the named branch before reading session documents: fast-forward if behind without risking local work, or use a fresh copy if diverged or dirty. Ensure workspace instructions are restored for the selected session directory.
+## 1. Start Here
+
+For a teammate handoff, update the Bitbucket repository holding `.apm/` to the named branch before reading session documents: fast-forward if behind without risking local work, or use a fresh copy if diverged or dirty. Ensure workspace instructions are restored for the selected APM directory.
 
 From the workspace where this conversation began, read these files in full:
 
@@ -49,7 +51,7 @@ Then read `.apm/bus/manager/handoff.md`. If it identifies a teammate handoff and
 4. After approval, verify the Stage 1 claim per `{GUIDE_PATH:atlassian}` §3 and set the session page's Status to Active per §2.1 of that guide. Add any session name to the Tracker and Index titles, register yourself as conversation 1 in `Agents` and record the Stage 1 approval in Tracker `Notes`.
 5. Align affected documents per `{GUIDE_PATH:task-review}` §4. Apply the agreed version control setup for the deliverables and the APM session documents where applicable, following the Spec and applicable repository conventions. Start Stage 1 per `{GUIDE_PATH:task-review}` §7.1.
 
-### 1.2 Initiation After Handoff
+### 1.2 Resume After a Handoff
 
 If `handoff.md` contains a Handoff Prompt, continue the previous Manager's work:
 
@@ -66,7 +68,7 @@ If `handoff.md` contains a Handoff Prompt, continue the previous Manager's work:
 
 When recovering after compaction or a lost conversation:
 
-1. Reload the files required by §1 without repeating initiation. Keep your session directory, identity and conversation number.
+1. Reload the files required by §1 without repeating initiation. Keep your APM directory, identity and conversation number.
 2. Rebuild progress from the planning documents, Tracker, Memory, bus files and deliverables. Check who is performing active work, subagent contributions, workspaces and any version control state, pending decisions, accepted limitations and verification gaps.
 
    Check any resume details the User gives against current records and work. Preserve User-held work and record any assistance needed, where to resume and what allows work to resume. Ask the User about gaps the records cannot settle. If another teammate may have taken over, check the shared APM branch and ownership of the ongoing Stage before writing. Stop if the session has transferred.
@@ -75,7 +77,7 @@ When recovering after compaction or a lost conversation:
 
 ### 1.4 Resume Coordination
 
-For Workers listed in Tracker `Notes`, give the User each Worker ID, expected conversation number and the APM session directory path for the new chats in the workspace. Have the User say it is a teammate handoff. Confirm each Worker resumed with that number and cleared its Handoff Bus in this copy. Update `Agents` and remove its note before dispatching.
+For Workers listed in Tracker `Notes`, give the User each Worker ID, expected conversation number and the APM directory path for the new chats in the workspace. Have the User say it is a teammate handoff. Confirm each Worker resumed with that number and cleared its Handoff Bus in this copy. Update `Agents` and remove its note before dispatching.
 
 - When resuming between Stages or at session close, check the latest Stage marked Complete, if any. Verify that its records and commits are on their remotes and its Jira Stage is closed. Finish any missing steps per `{GUIDE_PATH:task-review}` §7 step 6, then give the Stage report per step 7 if it is still pending.
 - If all Stages are complete, continue with §3.
@@ -131,7 +133,7 @@ If `.apm/metadata.json` exists, explain the effects of archival from `{SKILL_PAT
 If they choose a saved summary, offer these options:
 
 - Here, with your current context: read `{SKILL_PATH:apm-8-summarize-session}` and follow it from its first step.
-- With fresh context: give the User a short request for a Session Summary to send in a new chat in the workspace. Append `for the APM session in <session directory>` if the selected path differs from `./.apm/` or workspace guidance points to another session.
+- With fresh context: give the User a short request for a Session Summary to send in a new chat in the workspace. Append `for the APM session in <APM directory>` if the selected path differs from `./.apm/` or workspace guidance points to another session.
 
 For archival alone, follow `{SKILL_PATH:apm-8-summarize-session}` §1 from step 6. The User may also run `apm archive` directly or keep the session in place.
 
