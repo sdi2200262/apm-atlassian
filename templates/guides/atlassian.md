@@ -8,7 +8,7 @@ This customization relies on a setup each team makes once:
 
 - a Confluence space and a team-managed Jira space agreed for the session
 - two custom work types in the Jira space: `Session` at the parent level and `Stage` at the standard level, each with claimable, in-progress and complete statuses. They take the place of Jira's default types, such as Epic and Task, so look for these names rather than the defaults.
-- Atlassian MCP in each assistant, with access to both spaces
+- Atlassian MCP in each assistant, with access to both spaces (and to the Bitbucket workspace when managing pull requests through MCP)
 - a Bitbucket repository for the APM directory
 
 Use the direct tools and app-specific search for the agreed spaces. Follow the tool descriptions to resolve the site and account. If any part of the setup is missing or differs, tell the User what you found, pause the affected work and guide them through the setup. For the work types, the User opens **Space settings → Work types** in the Jira space, renames the parent work type to `Session`, and adds or renames a standard work type as `Stage`. For tools or access, link the [Atlassian MCP setup guide](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/). Check again once the User confirms.
@@ -45,7 +45,7 @@ Set up the home this way if it lacks this layout, keeping any content the team a
 
 The Spec and Plan are child pages of the session page, titled with the session name and document kind. Save each confirmed page link and ID in its source document's `Notes` and update by that ID. Keep those fields in Markdown only.
 
-Publish a page again when its content or links change. Turn links between the Spec and Plan into their Confluence page links, and other relative links into Bitbucket links at a branch or commit the audience can open. Link the Plan to the Spec. Once the Jira items exist, link the Jira Session from the Spec and each Stage's work item from its row in the Plan. Check the published pages and their links. For a small change to a page that holds macros, edit only the changed parts when the tool allows it. Use page comments for review and apply agreed changes to Markdown. Reconcile unexpected page edits before replacing content.
+Publish a page again when its content or links change. Turn links between the Spec and Plan into their Confluence page links, and other relative links into Bitbucket links at a branch or commit the audience can open. Links to host-repository files outside the APM directory (such as `docs/<session-slug>/`) stay at their repository path rather than moving under `.apm/archives/`. Link the Plan to the Spec. Once the Jira items exist, link the Jira Session from the Spec and each Stage's work item from its row in the Plan. Check the published pages and their links. For a small change to a page that holds macros, edit only the changed parts when the tool allows it. Use page comments for review and apply agreed changes to Markdown. Reconcile unexpected page edits before replacing content.
 
 ### 2.2 Jira Session and Stages
 
@@ -59,4 +59,4 @@ To start a Stage, transition it to the agreed in-progress status if it is still 
 
 ## 4. Session Close
 
-When the session closes, move the Jira Session to the agreed complete status. Set the session page's Status to Closed and add the end date. When a Session Summary exists, publish it in full as the first section of the session page, above the properties. Keep its frontmatter in Markdown only and turn its links into Confluence or Bitbucket links per §2.1. After archival, set the Status to Archived and point Documents at the archive commit. Verify the page, its links and the Jira status.
+When the session closes, move the Jira Session to the agreed complete status. Set the session page's Status to Closed and add the end date. When a Session Summary exists, publish it in full as the first section of the session page, above the properties. Keep its frontmatter in Markdown only and turn its links into Confluence or Bitbucket links per §2.1. After archival, set the Status to Archived, point Documents at the archive commit, and rewrite any `.apm/` links inside the published Session Summary (such as Stage Summaries) to their archived paths at that commit. Whenever updating a session page or starting a new session in the space, check whether `.apm/` was archived out-of-band or links drifted, and offer to sync them. Verify the session page, its links, the space home's Content Properties Report (confirming the session row and its property links render), and the Jira status.
