@@ -2,6 +2,16 @@
 
 `apm-atlassian` versions its template releases using [Semantic Versioning](https://semver.org/). Entries follow [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## v1.2.1 - 2026-12-19
+
+Patch release on top of `v1.2.0` (upstream APM `v1.4.0`, requires APM CLI `1.1.0` or later).
+
+### Fixed
+
+- **Archival link rewrite and drift check.** Clarified that archiving moves `.apm/` links inside a published Session Summary (such as Stage Summaries) to `.apm/archives/<slug>/`, and added a drift check to detect out-of-band archival and offer to sync links.
+- **Space home verification.** Required checking the space home's Content Properties Report after session page updates so missing rows or dropped macro parameters are caught immediately.
+- **Supportive documents and Bitbucket MCP access.** Noted that host-repo files outside `.apm/` keep their repository path on archival, and included Bitbucket workspace access in the §1 access check when managing PRs through MCP.
+
 ## v1.2.0 - 2026-12-13
 
 Built on top of upstream [APM](https://github.com/sdi2200262/agentic-project-management) `v1.4.0`. Requires APM CLI `1.1.0` or later.
